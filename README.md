@@ -28,7 +28,7 @@ flowchart LR
 
 ## Contents
 
-[How it fits together](#how-it-fits-together) · [How it works](#how-it-works) · [Choosing the sender](#choosing-the-sender) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Fitting it to the pipe](#fitting-it-to-the-pipe) · [Check it](#check-it) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery](#battery-life) · [Limits](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
+[How it fits together](#how-it-fits-together) · [How it works](#how-it-works) · [Choosing the sender](#choosing-the-sender) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Circuit board](#circuit-board) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Fitting it to the pipe](#fitting-it-to-the-pipe) · [Check it](#check-it) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery](#battery-life) · [Limits](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
 
 ## How it fits together
 
@@ -36,7 +36,7 @@ flowchart LR
 
 ![Exploded view of the pressure sensor with every part named](docs/images/exploded.png)
 
-The pictures are drawn from the 3D model, with the pipe shown short. Small details on the bought boards are simplified. The sender's cable and the shelf mount for upright pipes and walls are not shown.
+The pictures are drawn from the 3D model, with the pipe shown short. They show the [circuit board](#circuit-board); a hand-wired unit has the two radio boards stacked and loose parts instead. Small details on the bought boards are simplified. The sender's cable and the shelf mount for upright pipes and walls are not shown.
 
 ## How it works
 
@@ -60,7 +60,7 @@ Sellers of these senders give an error of ±1.5% of the range. That is ±7.5 kPa
 
 ## Parts and cost
 
-All together it costs about **₹4,150**. Prices are before delivery, seen in December 2026, so check them before you order. Those marked "est." are our estimates. A plumber's work comes on top. The [receiver](https://github.com/boodskap/lora-receiver#parts-and-cost) costs about ₹3,100 and serves many sensors.
+This list is for the hand-wired unit. All together it costs about **₹4,150**. With the [circuit board](#circuit-board) the diodes, transistor, resistors and capacitor come with the board instead; we have not priced the board. Prices are before delivery, seen in December 2026, so check them before you order. Those marked "est." are our estimates. A plumber's work comes on top. The [receiver](https://github.com/boodskap/lora-receiver#parts-and-cost) costs about ₹3,100 and serves many sensors.
 
 | Part | Qty | About ₹ |
 |---|---|---|
@@ -81,7 +81,7 @@ All together it costs about **₹4,150**. Prices are before delivery, seen in De
 | Brass mini ball valve, ½ inch, male × female | 1 | 200 |
 | Brass reducing bush, ½ inch male × ¼ inch female (G1/4), and thread tape | 1 | 100 |
 | **Printing and assembly** | | **400 (est.)** |
-| ASA filament, about 95 g with the saddle or 155 g with the shelf; screws as below; two outdoor cable ties up to 7.5 mm wide; neutral-cure silicone, foam tape, thin wire, heat-shrink | | 400 |
+| ASA filament, about 110 g with the saddle or 160 g with the shelf; screws as below; two outdoor cable ties up to 7.5 mm wide; neutral-cure silicone, foam tape, thin wire, heat-shrink | | 400 |
 
 For a pipe after a booster pump, a [1.2 MPa sender at Hubtronics](https://hubtronics.in/1.2mpa-pressure-sensor) costs about ₹1,125.
 
@@ -101,7 +101,7 @@ The STL files in [`hardware/stl`](hardware/stl) are already turned the right way
 
 | File | Copies | Walls, infill | |
 |---|---|---|---|
-| `pipe_saddle` | 1 | **6, 50%** | For a **level pipe**, 15 to 34 mm across |
+| `pipe_saddle` | 1 | **6, 100%** | For a **level pipe**, 15 to 34 mm across |
 | `shelf_mount` | 1 | **6, 50%** | For an **upright pipe or a wall**. Print this one or the saddle. It prints upside down |
 | `base`, `sunshade`, `hood` | 1 each | 4, 30% | The solar case, shared with other sensors |
 | `tray` | 1 | 3, 40% | |
@@ -111,7 +111,10 @@ The STL files in [`hardware/stl`](hardware/stl) are already turned the right way
 Use a 0.4 mm nozzle, 0.2 mm layers and ASA, which stands the sun. The mount carries the load, so do not print it with fewer walls or less infill. **Never print the tee, the bush or any other part that holds water.**
 
 > [!WARNING]
-> **Printed a mount before 25 December 2026, 16:45 UTC? Do not use it.** The earlier shelf was 8 mm thick without cheeks under it, and a saddle with 4 walls and 30% infill was not solid enough. Both fell short of our margin in a simulation at 60 °C. Print the mount again from the files here. The other printed parts have not changed.
+> **Printed parts before 25 December 2026, 18:30 UTC?**
+> - **Do not use a mount printed before 16:45 UTC that day.** The earlier shelf was too thin, and both mounts fell short of our margin in a simulation at 60 °C.
+> - **Print the pipe saddle again, solid.** The hood is now 3 mm taller, so a push on it bends the saddle more. At 50% infill it only just reached our goal.
+> - **The hood must be the taller one for the circuit board.** A hand-wired unit still fits under the earlier hood. The base, tray, sunshade and spacers have not changed.
 
 ## Wiring
 
@@ -156,9 +159,63 @@ If the pin is not cut, the sensor should report `sensor_fault` and no pressure. 
 
 The radio board uses D1 to D5 and D8 to D10, so leave those free.
 
+## Circuit board
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. The 5 V step-up board also stays a bought one: it lies beside the circuit board and joins it with four short wires. The pictures of the radio boards are simplified.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
+
+**With this board you do not cut the D0 pin.** The board leaves the radio board's D0 open, so its resistor and button are not connected. Never plug the radio board straight onto the XIAO here.
+
+It also adds something that the hand wiring does not have: a transistor that is meant to keep a battery with its plug the wrong way round away from the XIAO. Check the battery with a meter all the same.
+
+**Files**, in [`hardware/pcb`](hardware/pcb):
+
+| File | For |
+|---|---|
+| `pressure_sensor.kicad_pro`, `.kicad_sch`, `.kicad_pcb` | Changing the board in KiCad 9 |
+| [`fabrication/pressure_sensor_gerbers.zip`](hardware/pcb/fabrication/pressure_sensor_gerbers.zip) | The board maker |
+| [`fabrication/pressure_sensor_parts_list.csv`](hardware/pcb/fabrication/pressure_sensor_parts_list.csv), `pressure_sensor_placement.csv` | Having the small parts fitted. The shop's part numbers are empty: choose them, and check each part's direction in the maker's preview |
+| [`fabrication/pressure_sensor_schematic.pdf`](hardware/pcb/fabrication/pressure_sensor_schematic.pdf), `pressure_sensor_assembly_drawing.pdf` | Building and reviewing |
+| `pressure_sensor.step` | The board in the case's own position |
+| `board.py`, `fit.json` | The script that made the board, and the fit check |
+
+**To order:** 2 layers, 1.6 mm thick, lead-free finish. The sockets, the two radio boards and the wires are soldered by hand. The other parts can be fitted by the maker, or by hand with a fine tip.
+
+**The plugs**
+
+| Marked | Plug | Goes to |
+|---|---|---|
+| BATTERY | JST PH, 2-pin | Battery. Check + and − with a meter first |
+| SOLAR | JST XH, 2-pin | Solar panel, + and − |
+| HEAT SW | JST XH, 3-pin, outer two used | Heat switch, either way round |
+| SENDER | JST XH, 4-pin | Sender's cable: **G** ground, **S** signal, **G** spare or the cable's screen, **5V** supply |
+| STEP-UP | 4 holes for wires | Step-up board: IN+, IN−, OUT+, OUT− |
+
+**The plugs' wires come in no fixed order**, so compare every plug with the letters on the board before you push it in. A 5 V wire on the S pin could damage the XIAO.
+
+**Putting it together**
+
+1. Solder the small parts, then the sockets. The transistor Q2 must have its pins in the order base, emitter, collector: compare the data sheet of the one you bought.
+2. Solder a short stiff wire to each BAT pad under the XIAO, standing straight down. Put the XIAO on, with the wires through the two inner holes and + at +. Check that the wires touch nothing else. Solder the 14 pins, then the two wires.
+3. Solder two rows of 7 pins for the radio board. Plug it on **face down, with its button at the end marked BUTTON**. The wrong way round puts the supply on the wrong pins. Fit the antenna.
+4. **Cut every pin and wire under the board to 2 mm or less.** The tray's steel screw heads lie close below, so stick insulating (Kapton) tape over them.
+5. Before any power, check with a meter that these pairs are not joined: BAT+ and GND, 3V3 and GND, 5V and GND.
+6. Power it by USB only, without the battery and the sender, and load the program. Then check that the step-up board gives about 5 V for a moment once a minute. A meter may be too slow to show all of it.
+7. Unplug the USB and connect the sender.
+8. When all soldering is done and the battery and tray are in, lay the board on 2.5 mm foam tape that does not conduct, over the tray's right side. The step-up board lies on the left. Hold both with cable ties through the tray's slots.
+9. Check the battery's polarity with a meter and plug it in **before** you use USB again. With a reversed battery and USB together, the charger could still push a small current into it.
+
+**What we could not confirm:** the height of the radio board's sockets (we took 8.5 mm), the thickness of the two bought boards, the size of your step-up board, and the pin order of the transistor you buy. Measure them before you order. On the computer the board fits in the case, but a pin comes as close as 0.3 mm to a screw head. That is why step 4 matters.
+
 ## Loading the firmware
 
-The program loads from the Arduino IDE over USB-C. **Cut the [D0 pin](#first-cut-the-d0-pin) before you join the boards, and fit the antenna before you power the radio.**
+The program loads from the Arduino IDE over USB-C. **In a hand-wired unit, cut the [D0 pin](#first-cut-the-d0-pin) before you join the boards. In every unit, fit the antenna before you power the radio.**
 
 1. In Preferences, add this board address: `https://files.seeedstudio.com/arduino/package_seeeduino_boards_index.json`
 2. In Boards Manager, install **Seeed nRF52 Boards**. In Library Manager, install **RadioLib 8.0.0**.
@@ -171,6 +228,8 @@ The program loads from the Arduino IDE over USB-C. **Cut the [D0 pin](#first-cut
 A green light on the XIAO blinks once when it starts. Five red blinks mean that the radio was not found.
 
 ## Assembly
+
+These steps are for the hand-wired unit. With the [circuit board](#circuit-board), its own steps take the place of steps 3 and 4.
 
 First [cut the D0 pin](#first-cut-the-d0-pin), then load the firmware and try everything on the table. **Finish all soldering before the battery goes into the case.** If the battery's plug is the wrong way round for yours, change it **one wire at a time**, so that the two bare ends can never touch.
 
@@ -267,7 +326,7 @@ The sensor keeps within 30 seconds of sending a day, which is The Things Network
 
 ## Battery life
 
-**These are estimates. Nothing has been measured.** Reporting every 10 minutes to the home receiver should use about 4 mAh a day, and looking at the pressure every minute about 2 mAh more. At 6 mAh a day, a 500 mAh cell would last **roughly two months without any sun**, allowing for some loss. This assumes that the [D0 pin is cut](#first-cut-the-d0-pin): otherwise the radio board's resistor would use about 3 to 4 mAh a day more. In direct sun the panel should refill a day's use within an hour. In a shaded shaft it may not keep up, so look at `battery_mv` in the first weeks. LoRaWAN over a long distance uses more.
+**These are estimates. Nothing has been measured.** Reporting every 10 minutes to the home receiver should use about 4 mAh a day, and looking at the pressure every minute about 2 mAh more. At 6 mAh a day, a 500 mAh cell would last **roughly two months without any sun**, allowing for some loss. This assumes that the [D0 pin is cut](#first-cut-the-d0-pin), or that you use the circuit board: otherwise the radio board's resistor would use about 3 to 4 mAh a day more. In direct sun the panel should refill a day's use within an hour. In a shaded shaft it may not keep up, so look at `battery_mv` in the first weeks. LoRaWAN over a long distance uses more.
 
 Below 3.55 V it reports only once an hour, but still sends warnings. Below 3.3 V it switches the sender off, **sends nothing and gives no warnings** until the sun has charged it. So look into it when the receiver has not heard from it for a while. To charge by USB, take the hood off in a dry place. The heat switch stops charging by the sun above 40 °C, but not charging by USB.
 
@@ -280,7 +339,7 @@ Below 3.55 V it reports only once an hour, but still sends warnings. Below 3.3 V
 - **A closed ball valve looks like a steady pressure,** because the water behind it is trapped. Leave the valve open, with its lever in line, whenever the sender is on.
 - **Drinking water.** Use only fittings and a sender approved for it. We have not confirmed that approval for the parts listed here.
 - **Frost** can burst the valve and the sender. Drain them where it freezes. A lithium cell must not be charged below 0 °C either, and nothing here prevents that.
-- **Strength is only simulated.** We simulated a brief push or pull of 100 N on the case, about 10 kg, with the mount at 60 °C. A typical ASA print held it with an estimated margin of 3.4 for the shelf on a wall, 4.6 for the shelf on a pipe and 2.1 for the saddle. Our goal was 2. No print was tested, and one with badly bonded layers can break at less than that push. Screws, wall plugs, cable ties, the case and the pipe were left out. Do not lean on it or use it as a handle.
+- **Strength is only simulated.** We simulated a brief push or pull of 100 N on the case, about 10 kg, with the mount at 60 °C. A typical ASA print held it with an estimated margin of 3.2 for the shelf on a wall, 4.3 for the shelf on a pipe and 3.1 for the saddle, with the force at the hood's top. Our goal was 2. No print was tested, and one with badly bonded layers can break at less than that push. Screws, wall plugs, cable ties, the case and the pipe were left out. Do not lean on it or use it as a handle.
 - **Standing water.** The water in the branch hardly moves. Keep the branch short, and let the tap run for a moment after work on the pipe.
 - **Battery.** Do not use a swollen, dented or unprotected cell.
 - **The case** sheds rain but is not sealed against standing water. Keep it off places that flood.
@@ -294,6 +353,7 @@ This design is free to take and improve. What we would do next:
 **Test what is untested**
 
 - The reading against a calibrated gauge, over the whole range, in heat and cold, and again after some months.
+- The circuit board: nobody has made one yet.
 - The step-up board and the transistor: starting on a low battery, and the time the sender really needs.
 - The assembled fittings at 1.5 times the working pressure, and with repeated surges.
 - Rain, a hot roof, radio range, battery life in shade, and the fit of the printed parts.
@@ -305,7 +365,7 @@ This design is free to take and improve. What we would do next:
 - Tell the difference between a broken wire and a pressure above the range.
 - Watch for quick surges with a small circuit that stays awake.
 - Learn the normal pressure of each home, and find slow leaks from the way it falls at night with the supply shut.
-- Replace the hand wiring with one circuit board, use a sealed plug for the sender, and protect its wires against surges from lightning.
+- Go from the [circuit board](#circuit-board) here to one board with its own certified radio module and step-up circuit, use a sealed plug for the sender, and protect its wires against surges from lightning.
 - Seal the case with a gasket and a vent. Give every unit its own radio key at the factory.
 
 **Standards and approvals to look at** (a starting point: we have not checked the design against them)
@@ -329,6 +389,7 @@ This design is free to take and improve. What we would do next:
 | [`firmware/pressure_sensor`](firmware/pressure_sensor) | The program. `pressure_sensor.ino` and `pressure_math.h` are about the pressure. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
 | [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D model |
+| [`hardware/pcb`](hardware/pcb) | The circuit board: KiCad project, files for the board maker, schematic |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 

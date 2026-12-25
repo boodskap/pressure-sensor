@@ -1,0 +1,16 @@
+partdown 3
+part "LoRa radio board" {
+  bought
+  designation "Wio-SX1262 of the same kit, face down on two rows of pins"
+  mass 4 g
+  color "#3b5b7a"
+  // rough: from the board's own 3D file
+  let gap = 11 mm
+  sketch plan on xy(gap) { outline = rect(21.5 mm, 17.9 mm, corner: 1.5 mm) }
+  body = extrude(plan, 1.2 mm)
+  sketch shield_plan on body.bottom { can = rect(12 mm, 11 mm, corner: 0.5 mm) }
+  shield = extrude(shield_plan, 2.4 mm)
+  sketch pins_plan on body.bottom { rows = repeat(rect(17.8 mm, 2.4 mm), at: [[0, 7.62 mm], [0, -7.62 mm]]) }
+  pins = extrude(pins_plan, gap)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

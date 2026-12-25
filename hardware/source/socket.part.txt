@@ -1,0 +1,16 @@
+partdown 3
+part "Plug socket" {
+  bought
+  designation "JST XH or PH socket, upright"
+  mass 0.4 g
+  color "#ddd5bd"
+  param x = 7.4 mm in 5..20 mm "Length"
+  param y = 5.75 mm in 4..8 mm "Width"
+  param z = 7 mm in 5..9 mm "Height"
+  let wall = 0.9 mm
+  sketch plan on xy { outline = rect(x, y) }
+  body = extrude(plan, z)
+  sketch inner on body.top { hollow = rect(x - 2 * wall, y - 2 * wall) }
+  room = cut(inner, depth: z - 1.5 mm)
+  frame foot = place(body.bottom, at: [0, 0])
+}

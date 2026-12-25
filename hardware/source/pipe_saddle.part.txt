@@ -3,8 +3,8 @@ part "Pipe saddle" {
   use base = part("base.part")
   material "ASA" (density: 1070 kg/m3)
   color "#c9c4b6"
-  made by print(walls: 6, infill: 50)
-  or made by print(walls: 6, infill: 50), material "PETG"
+  made by print(walls: 6, infill: 100)
+  or made by print(walls: 6, infill: 100), material "PETG"
   param groove = 12 mm in 8..16 mm "Depth of the V"
   // why: room for the cable groove and the cable ties between the base and the pipe
   let web = 9 mm

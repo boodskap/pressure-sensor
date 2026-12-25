@@ -1,0 +1,14 @@
+partdown 3
+part "Circuit board" {
+  bought
+  designation "Our own board from hardware/pcb, 2 layers, 1.6 mm, with its plug sockets"
+  mass 12 g
+  color "#0f5a3a"
+  // The board's real shape is in hardware/pcb. x and y are the case's own
+  let t = 1.6 mm
+  sketch plan on xy {
+    outline = polygon([[2.2 mm, -20 mm], [29.5 mm, -20.0 mm], [30.89 mm, -19.78 mm], [32.15 mm, -19.14 mm], [33.14 mm, -18.15 mm], [33.78 mm, -16.89 mm], [34.0 mm, -15.5 mm], [34.0 mm, 15.5 mm], [33.78 mm, 16.89 mm], [33.14 mm, 18.15 mm], [32.15 mm, 19.14 mm], [30.89 mm, 19.78 mm], [29.5 mm, 20.0 mm], [-11.1 mm, 20 mm], [-11.1 mm, -0.7 mm], [2.2 mm, -0.7 mm]])
+  }
+  plate = extrude(plan, t)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

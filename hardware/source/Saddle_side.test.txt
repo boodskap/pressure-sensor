@@ -8,11 +8,11 @@
  ],
  "partMaterial": "ASA",
  "madeFor": {
-  "loads": "source=d1356oxk2166136261;axis=z;parts=3xg6c,3,1 5gjkq,1,0 acm94,1,0 ae5xe,1,0 bvfjw,1,0 ddtuj,1,0 dhl13,1,0 e2r64,1,0 f15ex,1,0 i603r,1,0 nej2w,1,0 ojxsz,1,1 rvfg0,1,0 stak5,1,0 uojy0,5,0;3xg6c:contact=-37,37,-37,37 -23,23,-16.7,16.7 -21,0,-21,-16;ojxsz:contact=-37,37,-37,37 -23,23,-23,23 -21,0,0,0;3xg6c:material=CPVC;hood.top @ hood.top:mm1:38.4 @ hood.top=38.4;5gjkq:layout=3400,0,0,0,20.7,74,46,21;#=18e2pis",
+  "loads": "source=d1lnernp2166136261;axis=z;parts=3xg6c,3,1 4q21q,1,0 5gjkq,1,0 acm94,1,0 ae5xe,1,0 bvfjw,1,0 ddtuj,1,0 dhl13,1,0 e2r64,1,0 f15ex,1,0 i603r,1,0 n3jws,1,0 nej2w,1,0 ojxsz,1,1 rvfg0,1,0 stak5,1,0 uojy0,5,0 xv9kv,4,0;3xg6c:contact=-37,37,-37,37 -23,23,-16.7,16.7 -21,0,-21,-16;ojxsz:contact=-37,37,-37,37 -23,23,-23,23 -21,0,0,0;3xg6c:material=CPVC;hood.top @ hood.top:mm1:41.4 @ hood.top=41.4;5gjkq:layout=3400,0,0,0,22.2,74,46,21;#=6nd3su",
   "touches": "0=0;1=0;2=0.49;2:3xg6c=0.49;3=0.52;3:3xg6c=0.52;4=0",
   "strength": "formed=",
-  "answer": "source=d1356oxk2166136261;axis=z;solid=1314729306;strength=659105551;up=[0,0,1];asked=3756140983;seconds=16",
-  "edges": "r59tv2=none"
+  "answer": "source=d1lnernp2166136261;axis=z;solid=1314729306;strength=3633381563;up=[0,0,1];asked=1733821103;seconds=31",
+  "edges": "1rm38a6=none"
  },
  "partBox": [
   [-37,-23,-21],
@@ -59,7 +59,7 @@
     "screws hole [0,0,-1] from [13.6,14.6,-5] to [16.4,17.4,0] 0t7z-vgla-314-5p57-bbxg-@pldu",
     "screws hole [0,0,-1] from [13.6,-17.4,-5] to [16.4,-14.6,0] 0t7z-s3sa-314-ll88-x10l-@qtuz"
    ],
-   "through": [0,0,"38.4 mm"],
+   "through": [0,0,"41.4 mm"],
    "force": [0,"100 N",0],
    "supports": false
   }

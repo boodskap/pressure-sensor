@@ -1,50 +1,246 @@
 {
  "model": "model.json",
  "out": "docs/images",
- "hide": ["shelf", "upright"],
+ "hide": [
+  "shelf",
+  "upright"
+ ],
  "looks": {
-  "tray": "teal", "saddle": "blue", "shelf": "blue",
-  "panel": "solar_panel", "battery": "lipo", "radio": "xiao_radio", "booster": "board", "heat_switch": "cream",
-  "pipe": "pvc", "far_pipe": "pvc", "tee": "pvc", "valve": "gold", "sender": "steel"
+  "tray": "teal",
+  "saddle": "blue",
+  "shelf": "blue",
+  "panel": "solar_panel",
+  "battery": "lipo",
+  "radio": "pcb_black",
+  "booster": "board",
+  "heat_switch": "cream",
+  "pipe": "pvc",
+  "far_pipe": "pvc",
+  "tee": "pvc",
+  "valve": "gold",
+  "sender": "steel",
+  "board": "pcb",
+  "lora": "pcb_black",
+  "*_plug": "cream"
  },
  "cutaway": {
-  "cut": ["base", "hood", "tray", "shade", "spacers", "wire_sleeve", "saddle", "panel", "pipe", "water"],
-  "plane": {"axis": "y", "at": 0, "remove": "-"},
-  "view": [0.12, -1, 0.3],
-  "scene": [{"name": "water", "cylinder": [13.6, 149], "axis": "x", "at": [0, 0, -32.6], "look": "water"}],
+  "cut": [
+   "base",
+   "hood",
+   "tray",
+   "shade",
+   "spacers",
+   "wire_sleeve",
+   "saddle",
+   "panel",
+   "pipe",
+   "water"
+  ],
+  "plane": {
+   "axis": "y",
+   "at": 0,
+   "remove": "-"
+  },
+  "view": [
+   0.12,
+   -1,
+   0.3
+  ],
+  "scene": [
+   {
+    "name": "water",
+    "cylinder": [
+     13.6,
+     149
+    ],
+    "axis": "x",
+    "at": [
+     0,
+     0,
+     -32.6
+    ],
+    "look": "water"
+   }
+  ],
   "labels": {
-   "panel": ["Solar panel", "charges the battery", "r"],
-   "hood": ["Printed hood", "sheds rain"],
-   "booster": ["Step-up board", "5 V for the sender"],
-   "radio": ["XIAO + LoRa radio", "sends the pressure", "r"],
-   "battery": ["LiPo battery", "under the tray"],
-   "saddle": ["Pipe saddle", "held by two cable ties"],
-   "water": ["Water", "touches only bought parts"],
-   "tee": ["Tee", "brass thread on its branch"],
-   "valve": ["Stop valve", "brass"],
-   "sender": ["Pressure sender", "feels the pressure"]
+   "panel": [
+    "Solar panel",
+    "charges the battery",
+    "r"
+   ],
+   "hood": [
+    "Printed hood",
+    "sheds rain"
+   ],
+   "booster": [
+    "Step-up board",
+    "5 V for the sender"
+   ],
+   "battery": [
+    "LiPo battery",
+    "under the tray"
+   ],
+   "saddle": [
+    "Pipe saddle",
+    "held by two cable ties"
+   ],
+   "water": [
+    "Water",
+    "touches only bought parts"
+   ],
+   "tee": [
+    "Tee",
+    "brass thread on its branch"
+   ],
+   "valve": [
+    "Stop valve",
+    "brass"
+   ],
+   "sender": [
+    "Pressure sender",
+    "feels the pressure"
+   ],
+   "lora": [
+    "XIAO + LoRa radio",
+    "sends the pressure",
+    "r"
+   ],
+   "board": [
+    "Circuit board",
+    "joins all the parts",
+    "r"
+   ]
   }
  },
  "exploded": {
-  "hide": ["pipe", "far_pipe"],
-  "view": [0.6, -1, 0.5],
-  "rows": ["panel", "shade", ["spacers", "wire_sleeve"], "hood", ["booster", "radio"], "tray", ["battery", "heat_switch"], "base", "saddle", ["tee", "valve", "sender"]],
-  "shift": {"tee": [-93, 45, 0], "valve": [-93, 30, 0], "sender": [-93, 10, 0]},
+  "hide": [
+   "pipe",
+   "far_pipe"
+  ],
+  "view": [
+   0.6,
+   -1,
+   0.5
+  ],
+  "rows": [
+   "panel",
+   "shade",
+   [
+    "spacers",
+    "wire_sleeve"
+   ],
+   "hood",
+   [
+    "radio",
+    "lora"
+   ],
+   [
+    "solar_plug",
+    "heat_plug",
+    "sender_plug",
+    "battery_plug"
+   ],
+   [
+    "booster",
+    "board"
+   ],
+   "tray",
+   [
+    "battery",
+    "heat_switch"
+   ],
+   "base",
+   "saddle",
+   [
+    "tee",
+    "valve",
+    "sender"
+   ]
+  ],
+  "shift": {
+   "tee": [
+    -93,
+    45,
+    0
+   ],
+   "valve": [
+    -93,
+    30,
+    0
+   ],
+   "sender": [
+    -93,
+    10,
+    0
+   ]
+  },
   "labels": {
-   "panel": ["Solar panel", "5 V, 60 mA, 68 × 37 mm"],
-   "shade": ["Sunshade", "printed"],
-   "spacers": ["Spacers, wire sleeve", "printed, air gap for cooling"],
-   "hood": ["Hood", "printed"],
-   "booster": ["Step-up board", "to 5 V", "l"],
-   "radio": ["XIAO + LoRa radio", "nRF52840, Wio-SX1262"],
-   "tray": ["Tray", "printed"],
-   "battery": ["LiPo battery", "500 mAh, protected"],
-   "heat_switch": ["Heat switch", "KSD9700, 40 °C, N/C"],
-   "base": ["Base", "printed"],
-   "saddle": ["Pipe saddle", "printed, for a level pipe"],
-   "tee": ["Tee", "½ inch brass thread"],
-   "valve": ["Stop valve and bush", "brass, ½ inch to G1/4"],
-   "sender": ["Pressure sender", "steel, 0 to 0.5 MPa, 5 V"]
+   "panel": [
+    "Solar panel",
+    "5 V, 60 mA, 68 × 37 mm"
+   ],
+   "shade": [
+    "Sunshade",
+    "printed"
+   ],
+   "spacers": [
+    "Spacers, wire sleeve",
+    "printed, air gap for cooling"
+   ],
+   "hood": [
+    "Hood",
+    "printed"
+   ],
+   "booster": [
+    "Step-up board",
+    "to 5 V",
+    "l"
+   ],
+   "radio": [
+    "XIAO nRF52840",
+    "runs the program",
+    "r"
+   ],
+   "tray": [
+    "Tray",
+    "printed"
+   ],
+   "battery": [
+    "LiPo battery",
+    "500 mAh, protected"
+   ],
+   "heat_switch": [
+    "Heat switch",
+    "KSD9700, 40 °C, N/C"
+   ],
+   "base": [
+    "Base",
+    "printed"
+   ],
+   "saddle": [
+    "Pipe saddle",
+    "printed, for a level pipe"
+   ],
+   "tee": [
+    "Tee",
+    "½ inch brass thread"
+   ],
+   "valve": [
+    "Stop valve and bush",
+    "brass, ½ inch to G1/4"
+   ],
+   "sender": [
+    "Pressure sender",
+    "steel, 0 to 0.5 MPa, 5 V"
+   ],
+   "lora": [
+    "LoRa radio",
+    "Wio-SX1262, same kit"
+   ],
+   "board": [
+    "Circuit board",
+    "hardware/pcb"
+   ]
   }
  }
 }
