@@ -6,6 +6,7 @@
 #include "sensor_node.h"
 
 constexpr uint8_t PIN_SIGNAL = D0;        // half of the sender's voltage, through two resistors
+                                          // Cut the XIAO's D0 pin: the radio board pulls it to 3V3
 constexpr uint8_t PIN_SENDER_POWER = D6;  // PNP transistor: LOW switches the step-up board and the sender on
 
 constexpr uint32_t SETTLE_MS = 100;  // for the step-up board, the sender and the capacitor on the signal

@@ -119,6 +119,18 @@ The diagram is also in [a PDF](docs/wiring_diagram.pdf) for printing.
 
 ![Wiring diagram with every part named](docs/images/wiring.png)
 
+### First cut the D0 pin
+
+Do this **before you join the XIAO and the radio board**. By Seeed's board files, the radio board has a 10 kΩ resistor from D0 to 3V3 and a button from D0 to GND. They would spoil the reading.
+
+1. Hold the XIAO with its USB socket at the top. D0 is the first pin on the left. Cut that one pin flush with its black strip, so that it cannot enter the radio board. If the strip is not soldered yet, pull that pin out of it instead.
+2. Solder the battery's lead to the BAT pads under the XIAO, because the radio board will cover them. Solder a wire to D0 on the XIAO itself.
+3. Join the two boards. With no battery, no USB and nothing else on the D0 wire, measure between D0 and 3V3. **The meter must not show about 10 kΩ.** If it does, the pin still touches.
+
+If the pin is not cut, the sensor should report `sensor_fault` and no pressure. We checked that by calculation only.
+
+### Connections
+
 | From | To |
 |---|---|
 | Panel + | Heat switch, first leg |
@@ -136,17 +148,17 @@ The diagram is also in [a PDF](docs/wiring_diagram.pdf) for printing.
 | Step-up board IN− and OUT− | GND |
 | Step-up board OUT+ | Sender's supply wire, often red |
 | Sender's ground wire, often black | GND |
-| Sender's signal wire, often yellow | 100 kΩ, then D0 |
+| Sender's signal wire, often yellow | 100 kΩ, then the wire on D0 |
 | 100 kΩ | Between D0 and GND |
 | 100 nF | Between D0 and GND |
 
 **Never join the sender's signal straight to D0.** Up to 4.5 V would come out of it, which can destroy the XIAO. Wire colours differ between makers, so go by your sender's own sheet.
 
-The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads are under the XIAO: solder that lead before the radio board covers them.
+The radio board uses D1 to D5 and D8 to D10, so leave those free.
 
 ## Loading the firmware
 
-The program loads from the Arduino IDE over USB-C. **Fit the antenna before you power the radio.**
+The program loads from the Arduino IDE over USB-C. **Cut the [D0 pin](#first-cut-the-d0-pin) before you join the boards, and fit the antenna before you power the radio.**
 
 1. In Preferences, add this board address: `https://files.seeedstudio.com/arduino/package_seeeduino_boards_index.json`
 2. In Boards Manager, install **Seeed nRF52 Boards**. In Library Manager, install **RadioLib 8.0.0**.
@@ -160,7 +172,7 @@ A green light on the XIAO blinks once when it starts. Five red blinks mean that 
 
 ## Assembly
 
-First load the firmware and try everything on the table. **Finish all soldering before the battery goes into the case.** If the battery's plug is the wrong way round for yours, change it **one wire at a time**, so that the two bare ends can never touch.
+First [cut the D0 pin](#first-cut-the-d0-pin), then load the firmware and try everything on the table. **Finish all soldering before the battery goes into the case.** If the battery's plug is the wrong way round for yours, change it **one wire at a time**, so that the two bare ends can never touch.
 
 1. **For a level pipe**, push two cable ties through the saddle's tunnels, then screw the saddle to the base from below with four M2.5 × 10 mm screws. **For an upright pipe or a wall**, screw the shelf to the base from below with four M2.5 × 14 mm screws.
 2. Bring the sender's cable in through the base's hole.
@@ -214,7 +226,7 @@ It reports:
 | `liquid_pressure_2_kpa` | Lowest since the last report |
 | `liquid_pressure_3_kpa` | Highest since the last report |
 | `alarm` | The pressure has stayed low |
-| `sensor_fault` | No sensible answer from the sender: a broken wire, a short, no 5 V, or a pressure above its range. The pressure is then left out |
+| `sensor_fault` | No sensible answer from the sender: a broken wire, a short, no 5 V, a pressure above its range, or a D0 pin that was not cut. The pressure is then left out |
 | `voltage_mv` | The sender's own voltage, for setting the zero |
 | `temperature_c` | Inside the case |
 | `battery_mv`, `charging`, `battery_low` | Its battery |
@@ -255,7 +267,7 @@ The sensor keeps within 30 seconds of sending a day, which is The Things Network
 
 ## Battery life
 
-**These are estimates. Nothing has been measured.** Reporting every 10 minutes to the home receiver should use about 4 mAh a day, and looking at the pressure every minute about 2 mAh more. At 6 mAh a day, a 500 mAh cell would last **roughly two months without any sun**, allowing for some loss. In direct sun the panel should refill a day's use within an hour. In a shaded shaft it may not keep up, so look at `battery_mv` in the first weeks. LoRaWAN over a long distance uses more.
+**These are estimates. Nothing has been measured.** Reporting every 10 minutes to the home receiver should use about 4 mAh a day, and looking at the pressure every minute about 2 mAh more. At 6 mAh a day, a 500 mAh cell would last **roughly two months without any sun**, allowing for some loss. This assumes that the [D0 pin is cut](#first-cut-the-d0-pin): otherwise the radio board's resistor would use about 3 to 4 mAh a day more. In direct sun the panel should refill a day's use within an hour. In a shaded shaft it may not keep up, so look at `battery_mv` in the first weeks. LoRaWAN over a long distance uses more.
 
 Below 3.55 V it reports only once an hour, but still sends warnings. Below 3.3 V it switches the sender off, **sends nothing and gives no warnings** until the sun has charged it. So look into it when the receiver has not heard from it for a while. To charge by USB, take the hood off in a dry place. The heat switch stops charging by the sun above 40 °C, but not charging by USB.
 

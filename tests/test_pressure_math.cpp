@@ -23,6 +23,19 @@ int main() {
   CHECK(plausible(4500));
   CHECK(!plausible(5000));  // short to the supply, or far too much pressure
 
+  // The XIAO's D0 pin was not cut: the radio board's 10 k to 3V3 lifts D0, whatever the pressure
+  // is. That has to be a fault and never a pressure, also on a nearly empty battery (3V3 at 3.0 V).
+  for (int rail = 3000; rail <= 3400; rail += 100) {
+    for (int sender = 0; sender <= 5000; sender += 100) {
+      const double d0 = (rail / 10.0 + sender / 100.0) / (1 / 10.0 + 1 / 100.0 + 1 / 100.0);  // mV
+      const int raw = d0 >= 3000 ? 4095 : static_cast<int>(d0 * 4096 / 3000);
+      CHECK(!plausible(senderMv(raw)));
+    }
+    const double unplugged = rail * 100.0 / 110.0;
+    CHECK(!plausible(senderMv(static_cast<uint16_t>(unplugged >= 3000 ? 4095 : unplugged * 4096 / 3000))));
+  }
+  CHECK(!plausible(senderMv(0)));  // the button on the radio board, which joins D0 to GND
+
   CHECK(tenthsKpa(500, 1000, 0) == 0);
   CHECK(tenthsKpa(2500, 1000, 0) == 2500);   // 250 kPa on a sender of 0.5 MPa
   CHECK(tenthsKpa(4500, 1000, 0) == 5000);

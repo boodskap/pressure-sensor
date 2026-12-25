@@ -12,7 +12,7 @@ constexpr int32_t kSpanMv = 4000;
 constexpr int32_t kFullKpa = 500;  // with scale_per_mille 1000
 
 // Well outside that range something is wrong: no power, a broken wire, a short, or more pressure
-// than the sender is made for.
+// than the sender is made for. An uncut D0 pin reads above 5000 mV at any pressure.
 constexpr int32_t kLowestMv = 300;
 constexpr int32_t kHighestMv = 4700;
 
