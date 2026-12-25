@@ -63,7 +63,8 @@ void measure(sensorlink::Report& report, float chipC) {
   lowSent = lowWatch.low();
   faultSent = faultWatch.fault();
   if (tenthsKpa >= 0) report.values.add(sensorlink::kLiquidPressure, tenthsKpa);
-  if (tenthsKpa >= 0) report.values.add(sensorlink::kAlarm, lowSent);
+  // Also after a single bad look, so that a warning is never taken as told without being sent
+  if (!faultSent) report.values.add(sensorlink::kAlarm, lowSent);
   report.values.add(sensorlink::kSensorFault, faultSent);
   // The second and third pressure are the lowest and the highest since the last report. They go
   // out only together with the first, so that their numbers always mean the same.
@@ -77,7 +78,15 @@ void measure(sensorlink::Report& report, float chipC) {
 
 // Asked every two seconds during sleep.
 bool reportNow() {
-  if (millis() - lookedAt >= LOOK_EVERY_MS) look();
+  static bool tooEmpty = false;
+  if (millis() - lookedAt >= LOOK_EVERY_MS) {
+    // Leave the sender off when the battery is nearly empty: its 5 V would drain it further, and
+    // with too little voltage it would give wrong readings.
+    tooEmpty = readBatteryMv() < BATTERY_STOP_MV;
+    if (tooEmpty) lookedAt = millis();
+    else look();
+  }
+  if (tooEmpty) return false;
   return lowWatch.low() != lowTold || faultWatch.fault() != faultTold;
 }
 

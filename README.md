@@ -86,7 +86,7 @@ For a pipe after a booster pump, a [1.2 MPa sender at Hubtronics](https://hubtro
 | **M2.5 × 14 mm** pan head | 3 | Tray to base. Do not use 10 mm here: they barely grip, and the boards could shift onto the battery |
 | M2.5 × 10 mm pan head | 4 | Hood |
 | M2.5 × 12 mm countersunk, with nuts | 4 | Sunshade to hood |
-| M2.5 × 10 mm pan head | 4 | Pipe saddle to base |
+| M2.5 × 10 mm pan head | 4 | Pipe saddle to base. Longer ones can come through beside the battery |
 | *or* M2.5 × 14 mm pan head | 4 | Shelf mount to base |
 
 ## Printing
@@ -167,20 +167,20 @@ First load the firmware and try everything on the table. **Finish all soldering 
 **Have a plumber do this.** A joint that lets go can flood a home.
 
 1. Shut off the water, switch off the pump so that it cannot start, and open a tap to let the pressure out.
-2. Fit the tee into the pipe, with its branch level or pointing a little down. Use a tee, valve and bush that are rated for the pipe's pressure and approved for drinking water. Support the pipe on both sides of the tee.
-3. Screw in the ball valve, then the bush, then the sender. Hold the part behind with a second spanner, so that the tee is not twisted. Turn the sender by its steel hexagon and never by its plug or cable.
-4. Open the water slowly and look for drops at every joint. Look again after an hour, and the next day.
-5. Strap the case to the pipe where the sun reaches the panel, or put four 4 mm screws into the wall. Let the cable hang in a loop below the case and the sender's plug, so that rain drips off.
+2. Fit the tee into the pipe, with its branch level or pointing a little down, where nobody can step on the valve and sender or knock against them. **If the pipe is metal, ask an electrician first:** old homes may use it as an earth, and a plastic tee would break that connection. Use a tee, valve and bush that are rated for the pipe's pressure and approved for drinking water. Support the pipe on both sides of the tee.
+3. **Unplug the cable from the sender**, so that it does not twist. Screw in the ball valve, then the bush, then the sender. A G1/4 thread is straight and does not seal by itself: use the sealing ring that fits your sender and bush, and thread tape only on tapered threads. Hold the part behind with a second spanner, so that the tee is not twisted. Turn the sender by its steel hexagon and never by its plug or cable.
+4. Leave the ball valve open, let the water in slowly and look for drops at every joint. Run the pump too, if there is one. Look again after an hour, and the next day. Then plug the cable in.
+5. Strap the case to the pipe where the sun reaches the panel, or put four 4 mm **pan head** screws with wall plugs into the wall. Countersunk heads can split the print. Do not hang it where it could fall on somebody. Let the cable hang in a loop below the case and the sender's plug, so that rain drips off.
 
 > [!WARNING]
-> **Never unscrew a sender that is under pressure.** It can fly off. Shut the pump and the pipe's stop valve, let the pressure out at a tap, close the small ball valve, and then loosen the sender slowly with your face away from it. A little water is still trapped behind the valve.
+> **Never unscrew a sender that is under pressure.** It can fly off. Shut the pump and the pipe's stop valve, let the pressure out at a tap, close the small ball valve, and then loosen the sender slowly with your face away from it. A little water is still trapped behind the valve. **Never leave the ball valve closed with the sender on it:** water trapped there swells in the sun, and can burst the parts.
 
 ## Check it
 
 1. **Set the zero.** Do this before you fit the sender, while it lies in the open air. Read `liquid_pressure_kpa` and `voltage_mv`. If the voltage is not 500 mV, set `offset` to the correction in kPa: at 0.5 MPa range, each 8 mV is 1 kPa. With 516 mV it shows 2 kPa too much, so set −2. A sender that sits a little under 500 mV shows 0, so use the voltage and not the pressure.
 2. **Compare it with a gauge.** Screw a pressure gauge onto a garden tap on the same pipe and at the same height, with no water running. If the difference grows with the pressure, change `scale_per_mille` a little.
 3. **Try the warning.** Close the pipe's stop valve, open a tap, and wait. With the first settings the warning should come after 10 to 12 minutes.
-4. **Try the fault.** Unplug the sender. After two to three minutes `sensor_fault` should be yes.
+4. **Try the fault.** Unplug the sender. After two to three minutes `sensor_fault` should be yes. On the table, also take off each of its three wires in turn. By our reckoning a broken ground wire gives a fault or a pressure near the top of the range, so do not trust a sudden very high reading before you have looked at the plug.
 
 ## Setting it up
 
@@ -210,7 +210,7 @@ It reports:
 | `temperature_c` | Inside the case |
 | `battery_mv`, `charging`, `battery_low` | Its battery |
 
-For a warning about **too much** pressure, set an upper limit for this sensor on the receiver's page.
+For a warning about **too much** pressure, set an upper limit for this sensor on the receiver's page. It is compared only with the pressure at each report, so it can miss a peak in between: look at `liquid_pressure_3_kpa` for that. **Above the sender's range you get `sensor_fault` and no pressure.** So treat a fault as possible high pressure until a gauge says otherwise.
 
 ### Settings over USB
 
@@ -248,18 +248,19 @@ The sensor keeps within 30 seconds of sending a day, which is The Things Network
 
 **These are estimates. Nothing has been measured.** Reporting every 10 minutes to the home receiver should use about 4 mAh a day, and looking at the pressure every minute about 2 mAh more. At 6 mAh a day, a 500 mAh cell would last **roughly two months without any sun**, allowing for some loss. In direct sun the panel should refill a day's use within an hour. In a shaded shaft it may not keep up, so look at `battery_mv` in the first weeks. LoRaWAN over a long distance uses more.
 
-Below 3.55 V it reports only once an hour, and below 3.3 V it stops and waits for sun. To charge by USB, take the hood off in a dry place. The heat switch stops charging by the sun above 40 °C, but not charging by USB.
+Below 3.55 V it reports only once an hour, but still sends warnings. Below 3.3 V it switches the sender off, **sends nothing and gives no warnings** until the sun has charged it. So look into it when the receiver has not heard from it for a while. To charge by USB, take the hood off in a dry place. The heat switch stops charging by the sun above 40 °C, but not charging by USB.
 
 ## Limits and cautions
 
-- **Not a safety device.** It does not shut anything off, and reports can get lost. A pump, a pressure tank or a water heater needs its own rated pressure switch and relief valve.
+- **Not a safety device.** Do not let it switch a pump or a valve. Reports can get lost. A pump, a pressure tank or a water heater needs its own rated pressure switch and relief valve.
 - **Cold water only.** Never fit it to a boiler, a geyser, gas, steam or a swimming pool's chemicals.
 - **It misses water hammer.** A surge lasts a fraction of a second and the sensor looks once a minute. A surge can still damage the sender.
 - **No suction.** It shows 0 when the pipe sucks air.
-- **A closed ball valve looks like a steady pressure,** because the water behind it is trapped. Leave the valve open, with its lever in line.
+- **A closed ball valve looks like a steady pressure,** because the water behind it is trapped. Leave the valve open, with its lever in line, whenever the sender is on.
 - **Drinking water.** Use only fittings and a sender approved for it. We have not confirmed that approval for the parts listed here.
-- **Frost** can burst the valve and the sender. Drain them where it freezes.
+- **Frost** can burst the valve and the sender. Drain them where it freezes. A lithium cell must not be charged below 0 °C either, and nothing here prevents that.
 - **Strength is only a calculation.** A computer check of the shelf mount, with someone leaning on the case with 6 kg and an allowance for hot plastic, gave an estimated 3.1 times the strength it needs. The saddle, cable ties, screws, the wall, the pipe and poor prints were not checked.
+- **Standing water.** The water in the branch hardly moves. Keep the branch short, and let the tap run for a moment after work on the pipe.
 - **Battery.** Do not use a swollen, dented or unprotected cell.
 - **The case** sheds rain but is not sealed against standing water. Keep it off places that flood.
 - **Privacy.** Readings to the home receiver are signed, so they cannot be forged without your key, but anybody in range can read them. LoRaWAN encrypts them.
@@ -279,6 +280,8 @@ This design is free to take and improve. What we would do next:
 **Improve**
 
 - Use a sender with a data sheet, a drinking water certificate and a low-voltage digital output. That does away with the step-up board and most of the loose parts.
+- Add a hardware watchdog, so that a stuck program cannot leave the sender on and empty the battery.
+- Tell the difference between a broken wire and a pressure above the range.
 - Watch for quick surges with a small circuit that stays awake.
 - Learn the normal pressure of each home, and find slow leaks from the way it falls at night with the supply shut.
 - Replace the hand wiring with one circuit board, use a sealed plug for the sender, and protect its wires against surges from lightning.
