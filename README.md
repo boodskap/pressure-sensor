@@ -28,11 +28,17 @@ flowchart LR
 
 ## Contents
 
-[How it works](#how-it-works) · [Choosing the sender](#choosing-the-sender) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Fitting it to the pipe](#fitting-it-to-the-pipe) · [Check it](#check-it) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery](#battery-life) · [Limits](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
+[How it fits together](#how-it-fits-together) · [How it works](#how-it-works) · [Choosing the sender](#choosing-the-sender) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Fitting it to the pipe](#fitting-it-to-the-pipe) · [Check it](#check-it) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery](#battery-life) · [Limits](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
+
+## How it fits together
+
+![Cutaway of the pressure sensor on a water pipe: the solar case on its saddle, and beside it the tee with the stop valve and the pressure sender](docs/images/cutaway.png)
+
+![Exploded view of the pressure sensor with every part named](docs/images/exploded.png)
+
+The pictures are drawn from the 3D model, with the pipe shown short. Small details on the bought boards are simplified. The sender's cable and the shelf mount for upright pipes and walls are not shown.
 
 ## How it works
-
-![The open case with the step-up board, the radio and the battery named](docs/images/inside.png)
 
 The sender is a steel part that turns pressure into a voltage: 0.5 V with no pressure and 4.5 V at the top of its range. It needs 5 V and would empty the battery if it stayed on. So the program switches it on through a transistor and a small step-up board for about a fifth of a second each minute.
 
