@@ -2,21 +2,28 @@ partdown 3
 part "Shelf mount" {
   material "ASA" (density: 1070 kg/m3)
   color "#c9c4b6"
-  made by print(walls: 4, infill: 30)
-  or made by print(walls: 4, infill: 30), material "PETG"
-  param width = 60 mm in 50..74 mm "Width"
-  let shelf = 8 mm
-  let drop = 52 mm
+  made by print(walls: 6, infill: 50)
+  or made by print(walls: 6, infill: 50), material "PETG"
+  param width = 74 mm in 70..90 mm "Width"
+  let shelf = 10 mm
+  let cheek_t = 8 mm
+  let drop = 54 mm
   let front = 29 mm
   let vee_at = 38 mm
   let back = 50 mm
 
-  // Side view: a shelf for the housing and a plate behind it. It is printed lying on this side.
+  // Side view: a shelf for the housing and a plate behind it. It is printed upside down.
   sketch side_view on yz(-width / 2) {
     profile = polygon([[-23 mm, 0], [-23 mm, -shelf], [front - 8 mm, -shelf], [front, -shelf - 8 mm], [front, -drop], [back, -drop], [back, 0]])
   }
   body = extrude(side_view, width)
-  // Corners cut back, at an angle that prints without supports
+  // Cheeks that carry the load from the front of the shelf down the plate, with room for a screwdriver between them
+  sketch cheek_plan on yz(width / 2 - cheek_t) {
+    outline = polygon([[-23 mm, -shelf + 1 mm], [-23 mm, -shelf - 6 mm], [front - 6 mm, -drop], [front + 1 mm, -drop], [front + 1 mm, -shelf + 1 mm]])
+  }
+  cheek = extrude(cheek_plan, cheek_t)
+  other_cheek = mirror(cheek, across: yz)
+  // Corners cut back like the housing's
   sketch corner_plan on xy {
     a = polygon([[-width / 2, -23 mm], [-width / 2 + 7 mm, -23 mm], [-width / 2, -16 mm]])
     b = polygon([[width / 2, -23 mm], [width / 2 - 7 mm, -23 mm], [width / 2, -16 mm]])
@@ -25,24 +32,27 @@ part "Shelf mount" {
   // V for an upright pipe from 15 to 34 mm across. The backs beside it lie flat on a wall.
   sketch vee_plan on xy { vee = polygon([[0, vee_at], [16 mm, back + 4 mm], [-16 mm, back + 4 mm]]) }
   vee = cut(vee_plan)
-  // Four M2.5 screws go up into the base's pilots
+  // Four M2.5 x 14 mm screws go up into the base's pilots. Their heads are sunk 2 mm
+  frame below = place(origin: [0, 0, -shelf], z: [0, 0, -1], x: [1, 0, 0])
+  sketch head_plan on below { heads = repeat(circle(d: 5.8 mm), at: [[-15 mm, 16 mm], [15 mm, 16 mm], [15 mm, -16 mm], [-15 mm, -16 mm]]) }
+  heads = cut(head_plan, depth: 2 mm)
   screws = hole(body.top, at: [[-15 mm, 16 mm], [15 mm, 16 mm], [15 mm, -16 mm], [-15 mm, -16 mm]], d: 2.8 mm)
   // Way down for the sender's cable
   cable = hole(body.top, at: [0, 0], d: 8 mm)
   // Wall screws, sunk so that an ordinary length reaches the wall
   frame wall_side = place(origin: [0, front, 0], z: [0, -1, 0], x: [1, 0, 0])
-  sketch sink_plan on wall_side { sinks = repeat(circle(d: 9 mm), at: grid(center: [0, -31 mm], count: [2, 2], step: [44 mm, 22 mm])) }
-  sinks = cut(sink_plan, depth: 14 mm)
-  sketch wall_plan on wall_side { shanks = repeat(circle(d: 4.5 mm), at: grid(center: [0, -31 mm], count: [2, 2], step: [44 mm, 22 mm])) }
+  sketch sink_plan on wall_side { sinks = repeat(circle(d: 9 mm), at: grid(center: [0, -32.5 mm], count: [2, 2], step: [44 mm, 25 mm])) }
+  sinks = cut(sink_plan, depth: 11 mm)
+  sketch wall_plan on wall_side { shanks = repeat(circle(d: 4.5 mm), at: grid(center: [0, -32.5 mm], count: [2, 2], step: [44 mm, 25 mm])) }
   wall_screws = cut(wall_plan, depth: 40 mm)
   // Tunnels for two cable ties up to 7.5 mm wide
   sketch tie_plan on yz {
     a = rect(3.2 mm, 8 mm, center: [33.4 mm, -9.5 mm])
-    b = rect(3.2 mm, 8 mm, center: [33.4 mm, -31 mm])
+    b = rect(3.2 mm, 8 mm, center: [33.4 mm, -32.5 mm])
   }
   ties = cut(tie_plan)
 
   frame seat = place(body.top, at: [0, 0])
   frame vee_line = place(origin: [0, vee_at, -26 mm], z: [0, 1, 0], x: [1, 0, 0])
-  frame print_bed = place(origin: [-width / 2, 40 mm, -26 mm], z: [-1, 0, 0])
+  frame print_bed = place(origin: [0, 30 mm, 0], z: [0, 0, 1])
 }

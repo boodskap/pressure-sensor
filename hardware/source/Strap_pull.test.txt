@@ -1,0 +1,67 @@
+{
+ "title": "Strapped, pulled outward",
+ "format": "5.158",
+ "target": 2,
+ "body": "shelf",
+ "inputs": [
+  "hood.top"
+ ],
+ "partMaterial": "ASA",
+ "madeFor": {
+  "loads": "source=d1356oxk2166136261;axis=z;parts=3xg6c,3,1 5gjkq,1,0 acm94,1,0 ae5xe,1,0 ddtuj,1,0 dhl13,1,0 e2r64,1,0 f15ex,1,0 i603r,1,0 nej2w,1,0 ojxsz,1,0 pinlo,1,0 rvfg0,1,0 stak5,1,0 uojy0,5,0;3xg6c:contact=-37,37,-16.7,16.7 -23,50,45,50 -54,0,-54,0;3xg6c:material=CPVC;hood.top @ hood.top:mm1:38.4 @ hood.top=38.4;5gjkq:layout=3400,0,190,0,20.7,74,73,54;#=r2u2il",
+  "touches": "0=0;1=0;2=0.5;2:3xg6c=0.5;3=0.5;3:3xg6c=0.5;4=0",
+  "strength": "formed=",
+  "answer": "source=d1356oxk2166136261;axis=z;solid=2403413838;strength=659105551;up=[0,0,1];asked=1479610033;seconds=18",
+  "edges": "1uvg25x=none"
+ },
+ "partBox": [
+  [-37,-23,-54],
+  [37,50,0]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "temperature": "60 °C",
+ "clamps": [
+  {
+   "name": "Tie 1",
+   "faces": [
+    "ties flat [0,-1,0] from [-37,35,-13.5] to [37,35,-5.5] 0t7z-bt4j-100-2hu8-@e5ia"
+   ]
+  },
+  {
+   "name": "Tie 2",
+   "faces": [
+    "ties flat [0,-1,0] from [-37,35,-36.5] to [37,35,-28.5] 0t7z-m3x4-100-cmij-@ewsd"
+   ]
+  },
+  {
+   "name": "Pipe left",
+   "faces": [
+    "vee flat [0.71,0.71,0] from [-12,38,-54] to [0,50,0] 0t7z-lpm3-141-@pb5x"
+   ],
+   "rests": true
+  },
+  {
+   "name": "Pipe right",
+   "faces": [
+    "vee flat [-0.71,0.71,0] from [0,38,-54] to [12,50,0] 0t7z-lpm3-141-@yke3"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Push on the case",
+   "faces": [
+    "screws hole [0,0,-1] from [-16.4,14.6,-8] to [-13.6,17.4,0] 0t7z-bkrc-314-5p57-x10l-@p8lg",
+    "screws hole [0,0,-1] from [-16.4,-17.4,-8] to [-13.6,-14.6,0] 0t7z-lbb2-314-ll88-bbxg-@nujd",
+    "screws hole [0,0,-1] from [13.6,14.6,-8] to [16.4,17.4,0] 0t7z-seke-314-bbxg-ll88-@qtuz",
+    "screws hole [0,0,-1] from [13.6,-17.4,-8] to [16.4,-14.6,0] 0t7z-em1k-314-x10l-5p57-@pldu"
+   ],
+   "through": [0,0,"38.4 mm"],
+   "force": [0,"-100 N",0],
+   "supports": false
+  }
+ ]
+}

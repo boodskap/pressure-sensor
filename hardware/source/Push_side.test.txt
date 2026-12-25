@@ -1,0 +1,78 @@
+{
+ "title": "Hard push sideways",
+ "format": "5.158",
+ "target": 2,
+ "body": "shelf",
+ "inputs": [
+  "hood.top"
+ ],
+ "partMaterial": "ASA",
+ "madeFor": {
+  "loads": "source=d1356oxk2166136261;axis=z;parts=3xg6c,3,1 5gjkq,1,0 acm94,1,0 ae5xe,1,0 ddtuj,1,0 dhl13,1,0 e2r64,1,0 f15ex,1,0 i603r,1,0 nej2w,1,0 ojxsz,1,0 pinlo,1,0 rvfg0,1,0 stak5,1,0 uojy0,5,0;3xg6c:contact=-37,37,-16.7,16.7 -23,50,45,50 -54,0,-54,0;3xg6c:material=CPVC;hood.top @ hood.top:mm1:38.4 @ hood.top=38.4;5gjkq:layout=3400,0,190,0,20.7,74,73,54;#=r2u2il",
+  "strength": "formed=",
+  "answer": "source=d1356oxk2166136261;axis=z;solid=2403413838;strength=659105551;up=[0,0,1];asked=662897888;seconds=21",
+  "edges": "1uvg25x=none"
+ },
+ "partBox": [
+  [-37,-23,-54],
+  [37,50,0]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "temperature": "60 °C",
+ "clamps": [
+  {
+   "name": "Screw 1",
+   "faces": [
+    "wall_screws hole [0,1,0] from [-24.25,40,-22.25] to [-19.75,50,-17.75] 0t7z-c520-314-y59q-miyy-@h7p6"
+   ]
+  },
+  {
+   "name": "Screw 2",
+   "faces": [
+    "wall_screws hole [0,1,0] from [19.75,40,-22.25] to [24.25,50,-17.75] 0t7z-nsam-314-k7zj-cwzv-@ha09"
+   ]
+  },
+  {
+   "name": "Screw 3",
+   "faces": [
+    "wall_screws hole [0,1,0] from [19.75,40,-47.25] to [24.25,50,-42.75] 0t7z-em1k-314-miyy-y59q-@ig4b"
+   ]
+  },
+  {
+   "name": "Screw 4",
+   "faces": [
+    "wall_screws hole [0,1,0] from [-24.25,40,-47.25] to [-19.75,50,-42.75] 0t7z-lbb2-314-cwzv-k7zj-@b0qs"
+   ]
+  },
+  {
+   "name": "Wall left",
+   "faces": [
+    "body flat [0,1,0] from [-37,50,-54] to [-12,50,0] 0t7z-m3x4-98-bfgb-@6ri4"
+   ],
+   "rests": true
+  },
+  {
+   "name": "Wall right",
+   "faces": [
+    "body flat [0,1,0] from [12,50,-54] to [37,50,0] 0t7z-s0yb-98-v2ei-@6ri4"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Push on the case",
+   "faces": [
+    "screws hole [0,0,-1] from [-16.4,14.6,-8] to [-13.6,17.4,0] 0t7z-bkrc-314-5p57-x10l-@p8lg",
+    "screws hole [0,0,-1] from [-16.4,-17.4,-8] to [-13.6,-14.6,0] 0t7z-lbb2-314-ll88-bbxg-@nujd",
+    "screws hole [0,0,-1] from [13.6,14.6,-8] to [16.4,17.4,0] 0t7z-seke-314-bbxg-ll88-@qtuz",
+    "screws hole [0,0,-1] from [13.6,-17.4,-8] to [16.4,-14.6,0] 0t7z-em1k-314-x10l-5p57-@pldu"
+   ],
+   "through": [0,0,"38.4 mm"],
+   "force": ["100 N",0,0],
+   "supports": false
+  }
+ ]
+}

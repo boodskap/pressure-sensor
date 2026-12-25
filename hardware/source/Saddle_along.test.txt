@@ -1,0 +1,67 @@
+{
+ "title": "Saddle, pushed along",
+ "format": "5.158",
+ "target": 2,
+ "body": "saddle",
+ "inputs": [
+  "hood.top"
+ ],
+ "partMaterial": "ASA",
+ "madeFor": {
+  "loads": "source=d1356oxk2166136261;axis=z;parts=3xg6c,3,1 5gjkq,1,0 acm94,1,0 ae5xe,1,0 bvfjw,1,0 ddtuj,1,0 dhl13,1,0 e2r64,1,0 f15ex,1,0 i603r,1,0 nej2w,1,0 ojxsz,1,1 rvfg0,1,0 stak5,1,0 uojy0,5,0;3xg6c:contact=-37,37,-37,37 -23,23,-16.7,16.7 -21,0,-21,-16;ojxsz:contact=-37,37,-37,37 -23,23,-23,23 -21,0,0,0;3xg6c:material=CPVC;hood.top @ hood.top:mm1:38.4 @ hood.top=38.4;5gjkq:layout=3400,0,0,0,20.7,74,46,21;#=18e2pis",
+  "touches": "0=0;1=0;2=0.49;2:3xg6c=0.49;3=0.52;3:3xg6c=0.52;4=0",
+  "strength": "formed=",
+  "answer": "source=d1356oxk2166136261;axis=z;solid=1314729306;strength=659105551;up=[0,0,1];asked=621637271;seconds=17",
+  "edges": "r59tv2=none"
+ },
+ "partBox": [
+  [-37,-23,-21],
+  [37,23,0]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "temperature": "60 °C",
+ "clamps": [
+  {
+   "name": "Tie 1",
+   "faces": [
+    "ties flat [0,0,1] from [-32,-23,-6.2] to [-24,23,-6.2] 0t7z-m3x4-100-z0dg-@01sn"
+   ]
+  },
+  {
+   "name": "Tie 2",
+   "faces": [
+    "ties flat [0,0,1] from [24,-23,-6.2] to [32,23,-6.2] 0t7z-s0yb-100-ot7h-@ydne"
+   ]
+  },
+  {
+   "name": "Pipe front",
+   "faces": [
+    "vee flat [0,0.71,-0.71] from [-37,-12,-21] to [37,0,-9] 0t7z-lpm3-141-@pb5x"
+   ],
+   "rests": true
+  },
+  {
+   "name": "Pipe back",
+   "faces": [
+    "vee flat [0,-0.71,-0.71] from [-37,0,-21] to [37,12,-9] 0t7z-lpm3-141-@yke3"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Push on the case",
+   "faces": [
+    "screws hole [0,0,-1] from [-16.4,14.6,-5] to [-13.6,17.4,0] 0t7z-uky2-314-bbxg-5p57-@nujd",
+    "screws hole [0,0,-1] from [-16.4,-17.4,-5] to [-13.6,-14.6,0] 0t7z-f0ke-314-x10l-ll88-@p8lg",
+    "screws hole [0,0,-1] from [13.6,14.6,-5] to [16.4,17.4,0] 0t7z-vgla-314-5p57-bbxg-@pldu",
+    "screws hole [0,0,-1] from [13.6,-17.4,-5] to [16.4,-14.6,0] 0t7z-s3sa-314-ll88-x10l-@qtuz"
+   ],
+   "through": [0,0,"38.4 mm"],
+   "force": ["100 N",0,0],
+   "supports": false
+  }
+ ]
+}

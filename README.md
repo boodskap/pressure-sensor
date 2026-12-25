@@ -81,7 +81,7 @@ All together it costs about **₹4,150**. Prices are before delivery, seen in De
 | Brass mini ball valve, ½ inch, male × female | 1 | 200 |
 | Brass reducing bush, ½ inch male × ¼ inch female (G1/4), and thread tape | 1 | 100 |
 | **Printing and assembly** | | **400 (est.)** |
-| ASA filament, about 110 g; screws as below; two outdoor cable ties up to 7.5 mm wide; neutral-cure silicone, foam tape, thin wire, heat-shrink | | 400 |
+| ASA filament, about 95 g with the saddle or 155 g with the shelf; screws as below; two outdoor cable ties up to 7.5 mm wide; neutral-cure silicone, foam tape, thin wire, heat-shrink | | 400 |
 
 For a pipe after a booster pump, a [1.2 MPa sender at Hubtronics](https://hubtronics.in/1.2mpa-pressure-sensor) costs about ₹1,125.
 
@@ -93,7 +93,7 @@ For a pipe after a booster pump, a [1.2 MPa sender at Hubtronics](https://hubtro
 | M2.5 × 10 mm pan head | 4 | Hood |
 | M2.5 × 12 mm countersunk, with nuts | 4 | Sunshade to hood |
 | M2.5 × 10 mm pan head | 4 | Pipe saddle to base. Longer ones can come through beside the battery |
-| *or* M2.5 × 14 mm pan head | 4 | Shelf mount to base |
+| *or* M2.5 × 14 mm pan head | 4 | Shelf mount to base. Their heads go into the shelf's hollows |
 
 ## Printing
 
@@ -101,14 +101,17 @@ The STL files in [`hardware/stl`](hardware/stl) are already turned the right way
 
 | File | Copies | Walls, infill | |
 |---|---|---|---|
-| `pipe_saddle` | 1 | 4, 30% | For a **level pipe**, 15 to 34 mm across |
-| `shelf_mount` | 1 | 5, 60% | For an **upright pipe or a wall**. Print this one or the saddle. It prints on its side, which makes it strong |
+| `pipe_saddle` | 1 | **6, 50%** | For a **level pipe**, 15 to 34 mm across |
+| `shelf_mount` | 1 | **6, 50%** | For an **upright pipe or a wall**. Print this one or the saddle. It prints upside down |
 | `base`, `sunshade`, `hood` | 1 each | 4, 30% | The solar case, shared with other sensors |
 | `tray` | 1 | 3, 40% | |
 | `spacer_print_4` | 4 | solid | |
 | `wire_sleeve` | 1 | solid | |
 
-Use a 0.4 mm nozzle, 0.2 mm layers and ASA, which stands the sun. **Never print the tee, the bush or any other part that holds water.**
+Use a 0.4 mm nozzle, 0.2 mm layers and ASA, which stands the sun. The mount carries the load, so do not print it with fewer walls or less infill. **Never print the tee, the bush or any other part that holds water.**
+
+> [!WARNING]
+> **Printed a mount before 25 December 2026, 16:45 UTC? Do not use it.** The earlier shelf was 8 mm thick without cheeks under it, and a saddle with 4 walls and 30% infill was not solid enough. Both fell short of our margin in a simulation at 60 °C. Print the mount again from the files here. The other printed parts have not changed.
 
 ## Wiring
 
@@ -176,7 +179,7 @@ First load the firmware and try everything on the table. **Finish all soldering 
 2. Fit the tee into the pipe, with its branch level or pointing a little down, where nobody can step on the valve and sender or knock against them. **If the pipe is metal, ask an electrician first:** old homes may use it as an earth, and a plastic tee would break that connection. Use a tee, valve and bush that are rated for the pipe's pressure and approved for drinking water. Support the pipe on both sides of the tee.
 3. **Unplug the cable from the sender**, so that it does not twist. Screw in the ball valve, then the bush, then the sender. A G1/4 thread is straight and does not seal by itself: use the sealing ring that fits your sender and bush, and thread tape only on tapered threads. Hold the part behind with a second spanner, so that the tee is not twisted. Turn the sender by its steel hexagon and never by its plug or cable.
 4. Leave the ball valve open, let the water in slowly and look for drops at every joint. Run the pump too, if there is one. Look again after an hour, and the next day. Then plug the cable in.
-5. Strap the case to the pipe where the sun reaches the panel, or put four 4 mm **pan head** screws with wall plugs into the wall. Countersunk heads can split the print. Do not hang it where it could fall on somebody. Let the cable hang in a loop below the case and the sender's plug, so that rain drips off.
+5. Strap the case to the pipe where the sun reaches the panel, or put four 4 mm **pan head** screws, about 40 mm long, with wall plugs into the wall. Countersunk heads can split the print. Do not hang it where it could fall on somebody. Let the cable hang in a loop below the case and the sender's plug, so that rain drips off.
 
 > [!WARNING]
 > **Never unscrew a sender that is under pressure.** It can fly off. Shut the pump and the pipe's stop valve, let the pressure out at a tap, close the small ball valve, and then loosen the sender slowly with your face away from it. A little water is still trapped behind the valve. **Never leave the ball valve closed with the sender on it:** water trapped there swells in the sun, and can burst the parts.
@@ -265,7 +268,7 @@ Below 3.55 V it reports only once an hour, but still sends warnings. Below 3.3 V
 - **A closed ball valve looks like a steady pressure,** because the water behind it is trapped. Leave the valve open, with its lever in line, whenever the sender is on.
 - **Drinking water.** Use only fittings and a sender approved for it. We have not confirmed that approval for the parts listed here.
 - **Frost** can burst the valve and the sender. Drain them where it freezes. A lithium cell must not be charged below 0 °C either, and nothing here prevents that.
-- **Strength is only a calculation.** A computer check of the shelf mount, with someone leaning on the case with 6 kg and an allowance for hot plastic, gave an estimated 3.1 times the strength it needs. The saddle, cable ties, screws, the wall, the pipe and poor prints were not checked.
+- **Strength is only simulated.** We simulated a brief push or pull of 100 N on the case, about 10 kg, with the mount at 60 °C. A typical ASA print held it with an estimated margin of 3.4 for the shelf on a wall, 4.6 for the shelf on a pipe and 2.1 for the saddle. Our goal was 2. No print was tested, and one with badly bonded layers can break at less than that push. Screws, wall plugs, cable ties, the case and the pipe were left out. Do not lean on it or use it as a handle.
 - **Standing water.** The water in the branch hardly moves. Keep the branch short, and let the tap run for a moment after work on the pipe.
 - **Battery.** Do not use a swollen, dented or unprotected cell.
 - **The case** sheds rain but is not sealed against standing water. Keep it off places that flood.
