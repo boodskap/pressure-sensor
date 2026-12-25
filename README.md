@@ -81,7 +81,7 @@ This list is for the hand-wired unit. All together it costs about **₹4,150**. 
 | Brass mini ball valve, ½ inch, male × female | 1 | 200 |
 | Brass reducing bush, ½ inch male × ¼ inch female (G1/4), and thread tape | 1 | 100 |
 | **Printing and assembly** | | **400 (est.)** |
-| ASA filament, about 110 g with the saddle or 160 g with the shelf; screws as below; two outdoor cable ties up to 7.5 mm wide; neutral-cure silicone, foam tape, thin wire, heat-shrink | | 400 |
+| ASA filament, about 110 g with the saddle or 160 g with the shelf; screws as below; two outdoor cable ties up to 7.5 mm wide; neutral-cure silicone, foam tape and soft foam that do not conduct, insulating tape, thin wire, heat-shrink | | 400 |
 
 For a pipe after a booster pump, a [1.2 MPa sender at Hubtronics](https://hubtronics.in/1.2mpa-pressure-sensor) costs about ₹1,125.
 
@@ -208,7 +208,7 @@ It also adds something that the hand wiring does not have: a transistor that is 
 5. Before any power, check with a meter that these pairs are not joined: BAT+ and GND, 3V3 and GND, 5V and GND.
 6. Power it by USB only, without the battery and the sender, and load the program. Then check that the step-up board gives about 5 V for a moment once a minute. A meter may be too slow to show all of it.
 7. Unplug the USB and connect the sender.
-8. When all soldering is done and the battery and tray are in, lay the board on 2.5 mm foam tape that does not conduct, over the tray's right side. The step-up board lies on the left. Hold both with cable ties through the tray's slots.
+8. When all soldering is done and the battery and tray are in, lay the board on 2.5 mm foam tape that does not conduct, over the tray's right side. Fix the step-up board on the left with the same tape. **Do not use cable ties here:** the tray's slots cannot hold the boards, and a tie over the battery would take the room it needs to swell. Soft foam pads between the boards and the hood's roof keep them down instead, so that the closed hood touches them lightly. Stick one of about 10 × 15 mm on top of the LoRa board, near the middle of the case and clear of the sunshade's nuts, and one on the step-up board. Make each 1 to 1.5 mm thicker than the gap you measure there. By our drawing that is about 5 mm on the LoRa board and 13 mm on a 10 mm high step-up board.
 9. Check the battery's polarity with a meter and plug it in **before** you use USB again. With a reversed battery and USB together, the charger could still push a small current into it.
 
 **What we could not confirm:** the height of the radio board's sockets (we took 8.5 mm), the thickness of the two bought boards, the size of your step-up board, and the pin order of the transistor you buy. Measure them before you order. On the computer the board fits in the case, but a pin comes as close as 0.3 mm to a screw head. That is why step 4 matters.
@@ -236,7 +236,7 @@ First [cut the D0 pin](#first-cut-the-d0-pin), then load the firmware and try ev
 1. **For a level pipe**, push two cable ties through the saddle's tunnels, then screw the saddle to the base from below with four M2.5 × 10 mm screws. **For an upright pipe or a wall**, screw the shelf to the base from below with four M2.5 × 14 mm screws.
 2. Bring the sender's cable in through the base's hole.
 3. Solder the transistor, the resistors and the capacitor, and cover each joint with heat-shrink. Before you join the 3.3 kΩ resistor to D6 and before you connect the sender, power the board by USB and touch the resistor's free end to GND. The step-up board's output should then be about 5 V, and 0 V when you let go. Unplug the USB and solder the resistor to D6.
-4. Connect the sender. Put a cable tie on its cable inside the case, so that a pull does not reach the solder. Strap the step-up board and the radio stack to the tray, side by side.
+4. Connect the sender. Put a cable tie on its cable inside the case, so that a pull does not reach the solder. Lay the step-up board and the radio stack side by side on the tray, on foam tape that does not conduct, and stick a soft foam pad on each. Make each pad 1 to 1.5 mm thicker than the gap to the hood's roof, and keep it clear of the sunshade's nuts, so that the closed hood lightly holds the boards down. Do not put cable ties round the tray.
 5. When all soldering is done, tape the battery to the base with the heat switch touching it. Screw the tray over them with the **three M2.5 × 14 mm** screws.
 6. Stick the LoRa antenna flat inside the hood's long wall.
 7. Screw the sunshade to the hood through the four spacers with the M2.5 × 12 mm screws and nuts. Bond in the panel, and seal its edge, the wire sleeve, the screws and the cable's hole with neutral-cure silicone.

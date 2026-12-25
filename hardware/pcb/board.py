@@ -2,7 +2,7 @@
 from boardkit import Board, run
 
 # An L beside the bought 5 V step-up board, which lies on the tray at x -33.5 to 1.5, y -19.2 to -1.2.
-# It ends at x = -11.1, because the step-up board's cable tie comes up through the tray at x = -13
+# It ends at x = -11.1, which leaves the tray's wire opening on the left free
 b = Board("pressure_sensor", "Pressure sensor board",
           outline=[(2.2, -20), (34, -20, 4.5), (34, 20, 4.5), (-11.1, 20), (-11.1, -0.7), (2.2, -0.7, 0)],
           texts=[("SOLAR", -6.6, 10.75), ("SENDER", -4.35, 9.1),
