@@ -1,0 +1,28 @@
+partdown 3
+part "Pressure sender" {
+  bought
+  designation "Stainless pressure sender, G1/4, 0 to 0.5 MPa, 5 V supply, 0.5 to 4.5 V output"
+  material "304 stainless"
+  color "#b7bcc2"
+  // rough: typical outline, from sellers' pictures
+  param body_d = 25 mm in 15..32 mm "Body diameter"
+  sketch thread_plan on xy(-11 mm) { ring = circle(d: 11 mm) }
+  threaded_end = extrude(thread_plan, 12 mm)
+  sketch washer_plan on xy { ring = circle(d: 18 mm) }
+  washer = extrude(washer_plan, 1.5 mm)
+  sketch hex_plan on washer.end { hex = ngon(6, across: 22 mm) }
+  hexagon = extrude(hex_plan, 9 mm)
+  sketch can_plan on hexagon.end { ring = circle(d: body_d) }
+  can = extrude(can_plan, 24 mm)
+  shoulder = chamfer(edges(can.end, can.sides), 1.5 mm)
+  // Plastic plug end with its wires
+  sketch plug_plan on can.end { block = rect(17 mm, 13 mm, corner: 2 mm) }
+  plug = extrude(plug_plan, 20 mm)
+  sketch boot_plan on plug.end { boot = rect(12 mm, 8 mm, corner: 2 mm) }
+  boot = extrude(boot_plan, 7 mm)
+  color plug.sides "#30343a"
+  color plug.end "#30343a"
+  color boot.sides "#30343a"
+  color boot.end "#30343a"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

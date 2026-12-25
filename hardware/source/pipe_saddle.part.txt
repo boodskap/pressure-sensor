@@ -1,0 +1,36 @@
+partdown 3
+part "Pipe saddle" {
+  use base = part("base.part")
+  material "ASA" (density: 1070 kg/m3)
+  color "#c9c4b6"
+  made by print(walls: 4, infill: 30)
+  or made by print(walls: 4, infill: 30), material "PETG"
+  param groove = 12 mm in 8..16 mm "Depth of the V"
+  // why: room for the cable groove and the cable ties between the base and the pipe
+  let web = 9 mm
+  let thick = web + groove
+
+  // Block that the shared base is screwed to
+  sketch plan on xy { outline = rect(base.length, base.width, corner: 8 mm) }
+  block = extrude(plan, thick, down: true)
+  // Slimmer towards the pipe
+  sides_in = chamfer(edges(block.bottom, block.side(outline.top) + block.side(outline.bottom)), 7 mm, run_on: false)
+  // V along the pipe: holds pipes from 15 to 34 mm across
+  sketch vee_plan on yz { vee = polygon([[0, -web], [groove + 4 mm, -thick - 4 mm], [-groove - 4 mm, -thick - 4 mm]]) }
+  vee = cut(vee_plan)
+  // Screws go up into the base's four pilots
+  screws = hole(block.bottom, at: [[-15 mm, 16 mm], [15 mm, 16 mm], [15 mm, -16 mm], [-15 mm, -16 mm]], d: 2.8 mm, counterbore_d: 5.8 mm, counterbore_depth: thick - 5 mm)
+  // Tunnels for two cable ties up to 7.5 mm wide
+  sketch tie_plan on xz {
+    a = rect(8 mm, 3.2 mm, center: [-28 mm, -4.6 mm])
+    b = rect(8 mm, 3.2 mm, center: [28 mm, -4.6 mm])
+  }
+  ties = cut(tie_plan)
+  // Groove that leads the sender's cable from the base's hole to the front
+  sketch cable_plan on block.top { run = slot(from: [0, 0], to: [0, -40 mm], width: 6 mm) }
+  cable_groove = cut(cable_plan, depth: 5.8 mm)
+
+  frame seat = place(block.top, at: [0, 0])
+  frame vee_line = place(origin: [0, 0, -web], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(block.top, at: [0, 12 mm])
+}

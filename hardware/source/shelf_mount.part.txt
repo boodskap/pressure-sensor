@@ -1,0 +1,48 @@
+partdown 3
+part "Shelf mount" {
+  material "ASA" (density: 1070 kg/m3)
+  color "#c9c4b6"
+  made by print(walls: 4, infill: 30)
+  or made by print(walls: 4, infill: 30), material "PETG"
+  param width = 60 mm in 50..74 mm "Width"
+  let shelf = 8 mm
+  let drop = 52 mm
+  let front = 29 mm
+  let vee_at = 38 mm
+  let back = 50 mm
+
+  // Side view: a shelf for the housing and a plate behind it. It is printed lying on this side.
+  sketch side_view on yz(-width / 2) {
+    profile = polygon([[-23 mm, 0], [-23 mm, -shelf], [front - 8 mm, -shelf], [front, -shelf - 8 mm], [front, -drop], [back, -drop], [back, 0]])
+  }
+  body = extrude(side_view, width)
+  // Corners cut back, at an angle that prints without supports
+  sketch corner_plan on xy {
+    a = polygon([[-width / 2, -23 mm], [-width / 2 + 7 mm, -23 mm], [-width / 2, -16 mm]])
+    b = polygon([[width / 2, -23 mm], [width / 2 - 7 mm, -23 mm], [width / 2, -16 mm]])
+  }
+  corners = cut(corner_plan)
+  // V for an upright pipe from 15 to 34 mm across. The backs beside it lie flat on a wall.
+  sketch vee_plan on xy { vee = polygon([[0, vee_at], [16 mm, back + 4 mm], [-16 mm, back + 4 mm]]) }
+  vee = cut(vee_plan)
+  // Four M2.5 screws go up into the base's pilots
+  screws = hole(body.top, at: [[-15 mm, 16 mm], [15 mm, 16 mm], [15 mm, -16 mm], [-15 mm, -16 mm]], d: 2.8 mm)
+  // Way down for the sender's cable
+  cable = hole(body.top, at: [0, 0], d: 8 mm)
+  // Wall screws, sunk so that an ordinary length reaches the wall
+  frame wall_side = place(origin: [0, front, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch sink_plan on wall_side { sinks = repeat(circle(d: 9 mm), at: grid(center: [0, -31 mm], count: [2, 2], step: [44 mm, 22 mm])) }
+  sinks = cut(sink_plan, depth: 14 mm)
+  sketch wall_plan on wall_side { shanks = repeat(circle(d: 4.5 mm), at: grid(center: [0, -31 mm], count: [2, 2], step: [44 mm, 22 mm])) }
+  wall_screws = cut(wall_plan, depth: 40 mm)
+  // Tunnels for two cable ties up to 7.5 mm wide
+  sketch tie_plan on yz {
+    a = rect(3.2 mm, 8 mm, center: [33.4 mm, -9.5 mm])
+    b = rect(3.2 mm, 8 mm, center: [33.4 mm, -31 mm])
+  }
+  ties = cut(tie_plan)
+
+  frame seat = place(body.top, at: [0, 0])
+  frame vee_line = place(origin: [0, vee_at, -26 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [-width / 2, 40 mm, -26 mm], z: [-1, 0, 0])
+}

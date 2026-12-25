@@ -1,0 +1,31 @@
+partdown 3
+part "Stop valve and reducing bush" {
+  bought
+  designation "1/2 inch brass mini ball valve, male x female, with a brass reducing bush 1/2 inch male x G1/4 female"
+  material "360 brass"
+  color "#c9a84c"
+  // rough: typical outline, from sellers' pictures
+  param body_l = 34 mm in 25..60 mm "Length of the body"
+  // z is the way out from the pipe
+  sketch stub_plan on xy(-14 mm) { ring = circle(d: 20.6 mm) - circle(d: 12 mm) }
+  stub = extrude(stub_plan, 15 mm)
+  sketch near_plan on xy { hex = ngon(6, across: 25 mm) - circle(d: 12 mm) }
+  near_hex = extrude(near_plan, 9 mm)
+  sketch belly_plan on xy(8 mm) { ring = circle(d: 26 mm) - circle(d: 12 mm) }
+  belly = extrude(belly_plan, body_l - 16 mm)
+  sketch far_plan on xy(body_l - 9 mm) { hex = ngon(6, across: 25 mm) - circle(d: 12 mm) }
+  far_hex = extrude(far_plan, 9 mm)
+  // The bush, screwed into the far end
+  sketch bush_plan on far_hex.end { hex = ngon(6, across: 22 mm) - circle(d: 12 mm) }
+  bush = extrude(bush_plan, 6 mm)
+  // Stem and lever
+  sketch stem_plan on xz { post = circle(d: 9 mm, center: [0, body_l / 2]) }
+  stem = extrude(stem_plan, 18 mm, down: true)
+  sketch lever_plan on xz(-16 mm) { arm = slot(from: [0, body_l / 2], to: [0, body_l / 2 + 26 mm], width: 11 mm, end_width: 8 mm) }
+  lever = extrude(lever_plan, 5 mm, down: true)
+  color lever.end "#c0392b"
+  color lever.sides "#c0392b"
+  through = hole(bush.end, at: [0, 0], d: 11.4 mm)
+  frame inlet = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame outlet = place(bush.end, at: [0, 0])
+}

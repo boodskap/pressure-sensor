@@ -1,0 +1,34 @@
+partdown 3
+part "Tee with brass thread" {
+  bought
+  designation "Pipe tee with a 1/2 inch brass-threaded branch, in your pipe's size and pressure class"
+  material "CPVC" (density: 1550 kg/m3)
+  color "#e6e2d2"
+  // rough: typical outline of a 1 inch tee. Yours follows your own pipe
+  param od = 42 mm in 24..48 mm "Socket diameter"
+  param length = 88 mm in 50..110 mm "Length along the pipe"
+  param pipe_od = 33.4 mm in 15..34 mm "Pipe that goes in"
+  param reach = 38 mm in 25..50 mm "Pipe's middle to the thread's face"
+  sketch run_plan on yz(-length / 2) { ring = circle(d: od) }
+  run = extrude(run_plan, length)
+  // Raised collars where the pipes go in
+  sketch collar_plan on yz(-length / 2) { ring = circle(d: od + 5 mm) }
+  collar_a = extrude(collar_plan, 9 mm)
+  sketch collar_plan_b on yz(length / 2 - 9 mm) { ring = circle(d: od + 5 mm) }
+  collar_b = extrude(collar_plan_b, 9 mm)
+  // Branch towards the front, with its reinforcing ring
+  sketch branch_plan on xz { ring = circle(d: 34 mm) }
+  branch = extrude(branch_plan, reach)
+  // Way through for the water
+  sketch bore_plan on yz { ring = circle(d: 25 mm) }
+  bore = cut(bore_plan)
+  sketch socket_a on run.start { ring = circle(d: pipe_od) }
+  pipe_in = cut(socket_a, depth: 26 mm)
+  sketch socket_b on run.end { ring = circle(d: pipe_od) }
+  pipe_out = cut(socket_b, depth: 26 mm)
+  sketch thread_plan on branch.end { ring = circle(d: 20.9 mm) }
+  thread_hole = cut(thread_plan, depth: reach - 5 mm)
+  frame inlet = place(origin: [-length / 2 + 26 mm, 0, 0], z: [-1, 0, 0], x: [0, 0, 1])
+  frame outlet = place(origin: [length / 2 - 26 mm, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame port = place(origin: [0, -reach, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

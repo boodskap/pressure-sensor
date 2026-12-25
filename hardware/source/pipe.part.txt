@@ -1,0 +1,15 @@
+partdown 3
+part "Water pipe" {
+  bought
+  designation "Your own pipe, 15 to 34 mm outside"
+  material "CPVC" (density: 1550 kg/m3)
+  color "#e6e2d2"
+  param od = 33.4 mm in 15..34 mm "Outside diameter"
+  param length = 210 mm in 60..600 mm "Length shown"
+  sketch plan on yz { ring = circle(d: od) - circle(d: od - 6 mm) }
+  tube_body = extrude(plan, length)
+  // The point of a 90 degree V that holds this pipe, at mid length
+  frame vee_line = place(origin: [length / 2, 0, od / 2 * sqrt(2)], z: [0, 0, 1], x: [1, 0, 0])
+  frame inlet = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, 0, 1])
+  frame outlet = place(origin: [length, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

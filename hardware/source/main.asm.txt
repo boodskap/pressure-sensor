@@ -1,0 +1,53 @@
+partdown 3
+assembly "Solar water pressure sensor" {
+  use base = part("base.part")
+  use hood = part("hood.part")
+  use tray = part("tray.part")
+  use shade = part("shade.part")
+  use spacers = part("spacer.part", copies: 4)
+  use wire_sleeve = part("spacer.part", bore: 4 mm)
+  use saddle = part("pipe_saddle.part")
+  use battery = part("battery.part")
+  use heat_switch = part("heat_switch.part")
+  use radio = part("radio.part")
+  use panel = part("panel.part")
+  use pipe = part("pipe.part")
+  use booster = part("booster.part")
+  use tee = part("tee.part")
+  use far_pipe = part("pipe.part", length: 80 mm)
+  use valve = part("valve.part")
+  use sender = part("sender.part")
+  // The other way to mount it, on an upright pipe or a wall
+  use shelf = part("shelf_mount.part")
+  use upright = part("pipe.part")
+
+  joint hood_on = fixed(base.home, hood.home, same_way: true)
+  joint tray_on = fixed(base.home, tray.home, same_way: true)
+  joint spacers_on = fixed(hood.posts, spacers.foot)
+  joint sleeve_on = fixed(hood.wire_seat, wire_sleeve.foot)
+  joint shade_on = fixed(wire_sleeve.head, shade.seat)
+  joint panel_on = fixed(shade.panel_seat, panel.foot)
+
+  frame under_base = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame battery_at = place(origin: [0, 0, 9.75 mm], z: [0, 0, 1])
+  frame switch_at = place(origin: [21.9 mm, 0, 9.75 mm], z: [0, 0, 1])
+  frame radio_at = place(origin: [21.5 mm, 0, 17.35 mm], z: [0, 0, 1])
+  joint saddle_on = fixed(under_base, saddle.seat)
+  joint battery_in = fixed(battery_at, battery.foot)
+  joint switch_in = fixed(switch_at, heat_switch.foot)
+  joint radio_in = fixed(radio_at, radio.foot)
+  joint pipe_in = fixed(saddle.vee_line, pipe.vee_line)
+  frame booster_at = place(origin: [-12.5 mm, -4.4 mm, 17.35 mm], z: [0, 0, 1])
+  joint booster_in = fixed(booster_at, booster.foot)
+
+  // Only these bought parts hold the water: tee, stop valve with bush, and sender
+  joint tee_on = fixed(pipe.outlet, tee.inlet)
+  joint far_pipe_on = fixed(tee.outlet, far_pipe.inlet)
+  joint valve_on = fixed(tee.port, valve.inlet)
+  joint sender_on = fixed(valve.outlet, sender.seat)
+
+  frame beside = place(origin: [-190 mm, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  joint shelf_at = fixed(beside, shelf.seat)
+  frame upright_at = place(origin: [-190 mm, 38 mm, -26 mm], z: [0, 1, 0], x: [0, 0, 1])
+  joint upright_in = fixed(upright_at, upright.vee_line)
+}
