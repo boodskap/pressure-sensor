@@ -4,6 +4,10 @@ A small solar sensor that you can print and build yourself. It measures the wate
 
 ![The pressure sensor: a small case with a solar panel strapped to a pipe, beside a tee with a brass stop valve and a steel pressure sender](docs/images/hero.png)
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 > [!IMPORTANT]
 > This is a proof of concept. The program compiles for the board and its arithmetic is tested on a computer, but nothing has been printed, wired, put on a pipe or run on a real board yet. Have someone qualified check the design, the wiring and the plumbing before you use it. Companies are welcome to take it further: see [To make this a product](#to-make-this-a-product).
 
@@ -161,9 +165,7 @@ The radio board uses D1 to D5 and D8 to D10, so leave those free.
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#pressure-sensor).
 
 The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. The 5 V step-up board also stays a bought one: it lies beside the circuit board and joins it with four short wires. The pictures of the radio boards are simplified.
 
